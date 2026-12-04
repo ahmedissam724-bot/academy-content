@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دورة الذكاء الاصطناعي | أكاديمية صناعة المحتوى</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:#f3f7fa;
+color:#203247;
+line-height:1.9
+}
+header{
+background:#10243a;
+color:white;
+padding:22px;
+text-align:center
+}
+header h2{color:#e5c36b;margin:0}
+.hero{
+background:linear-gradient(135deg,#10243a,#176b87);
+color:white;
+padding:55px 20px;
+text-align:center;
+border-radius:0 0 35px 35px
+}
+.hero h1{font-size:29px}
+.container{
+max-width:850px;
+margin:25px auto;
+padding:15px
+}
+.info,.lesson{
+background:white;
+padding:22px;
+border-radius:18px;
+margin-bottom:18px;
+box-shadow:0 4px 15px #0000000b
+}
+.info h2,.lesson h3{color:#176b87}
+.lesson button{
+width:100%;
+padding:13px;
+border:0;
+border-radius:10px;
+background:#176b87;
+color:white;
+font-size:17px;
+cursor:pointer;
+margin-top:10px
+}
+.content{
+display:none;
+padding:15px;
+background:#f0f7f8;
+border-radius:12px;
+margin-top:12px
+}
+.content.show{display:block}
+.content h4{color:#176b87}
+.progress{
+height:12px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden
+}
+.bar{
+height:100%;
+width:0;
+background:#20a48c;
+transition:.3s
+}
+.question{
+background:#fff;
+padding:20px;
+border-radius:15px;
+margin-bottom:15px
+}
+.question button{
+background:#20a48c
+}
+footer{
+text-align:center;
+padding:25px;
+background:#10243a;
+color:white
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>أكاديمية صناعة المحتوى</h2>
+<p>رحلتك نحو الاحتراف بالذكاء الاصطناعي</p>
+</header>
+
+<section class="hero">
+<h1>🤖 دورة الذكاء الاصطناعي</h1>
+<p>من الصفر إلى الاحتراف</p>
+<p>تعلم الأدوات والتقنيات وابدأ رحلتك الإبداعية.</p>
+</section>
+
+<div class="container">
+
+<div class="info">
+<h2>🎓 مرحباً بك في الدورة</h2>
+<p>
+هذه الدورة مصممة للمبتدئين، وستتعلم فيها استخدام
+الذكاء الاصطناعي في صناعة المحتوى وتطوير مهاراتك
+خطوة بخطوة.
+</p>
+<h3>📊 تقدمك في الدورة</h3>
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+<p id="count">أنجزت 0 من 6 وحدات</p>
+</div>
+
+<div class="lesson">
+<h3>📘 الوحدة الأولى: التعرف على الذكاء الاصطناعي</h3>
+<p>اكتشف عالم الذكاء الاصطناعي ومجالات استخدامه.</p>
+<button onclick="toggle(1)">ابدأ التعلم</button>
+<div class="content" id="c1">
+<h4>ما هو الذكاء الاصطناعي؟</h4>
+<p>
+الذكاء الاصطناعي هو مجال من علوم الحاسوب
+يهدف إلى تطوير أنظمة تستطيع تنفيذ مهام
+تحتاج عادة إلى قدرات بشرية، مثل فهم اللغة
+وتحليل المعلومات والتعرف على الصور.
+</p>
+<h4>أين نستخدمه؟</h4>
+<ul>
+<li>كتابة النصوص والمقالات.</li>
+<li>إنشاء الصور والتصاميم.</li>
+<li>المساعدة في التعليم.</li>
+<li>تحليل البيانات.</li>
+<li>إنتاج الفيديوهات.</li>
+</ul>
+<button onclick="done(1)">إكمال الوحدة ✓</button>
+</div>
+</div>
+
+<div class="lesson">
+<h3>🛠️ الوحدة الثانية: أدوات الذكاء الاصطناعي</h3>
+<p>تعرف على الأدوات التي تساعدك في عملك.</p>
+<button onclick="toggle(2)">ابدأ التعلم</button>
+<div class="content" id="c2">
+<h4>أهم الأدوات</h4>
+<ul>
+<li>ChatGPT: الكتابة والأفكار والتخطيط.</li>
+<li>Canva: التصميم وإنشاء المنشورات.</li>
+<li>CapCut: تحرير الفيديوهات.</li>
+<li>Adobe Firefly: إنشاء الصور بالذكاء الاصطناعي.</li>
+</ul>
+<h4>تطبيق عملي</h4>
+<p>
+اختر موضوعاً تريد إنشاء محتوى عنه، واستخدم
+أداة ذكاء اصطناعي لمساعدتك في جمع الأفكار.
+</p>
+<button onclick="done(2)">إكمال الوحدة ✓</button>
+</div>
+</div>
+
+<div class="lesson">
+<h3>✍️ الوحدة الثالثة: هندسة الأوامر</h3>
+<p>تعلم كيف تعطي
