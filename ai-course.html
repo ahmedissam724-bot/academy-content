@@ -3,63 +3,326 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دورة الذكاء الاصطناعي | أكاديمية صناعة المحتوى</title>
+<title>الدورة الأولى: الذكاء الاصطناعي | أكاديمية صناعة المحتوى</title>
 
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Tahoma,Arial,sans-serif;
-background:#f3f7fa;
-color:#203247;
-line-height:1.9
+* {
+  box-sizing: border-box;
 }
-header{
-background:#10243a;
-color:white;
-padding:22px;
-text-align:center
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f3f7fa;
+  color: #203247;
+  line-height: 1.9;
 }
-header h2{color:#e5c36b;margin:0}
-.hero{
-background:linear-gradient(135deg,#10243a,#176b87);
-color:white;
-padding:55px 20px;
-text-align:center;
-border-radius:0 0 35px 35px
+
+header {
+  background: #10243a;
+  color: white;
+  padding: 18px;
+  text-align: center;
 }
-.hero h1{font-size:29px}
-.container{
-max-width:850px;
-margin:25px auto;
-padding:15px
+
+header h2 {
+  color: #e5c36b;
 }
-.info,.lesson{
-background:white;
-padding:22px;
-border-radius:18px;
-margin-bottom:18px;
-box-shadow:0 4px 15px #0000000b
+
+.hero {
+  background: linear-gradient(135deg,#10243a,#176b87);
+  color: white;
+  padding: 55px 20px;
+  text-align: center;
+  border-radius: 0 0 35px 35px;
 }
-.info h2,.lesson h3{color:#176b87}
-.lesson button{
-width:100%;
-padding:13px;
-border:0;
-border-radius:10px;
-background:#176b87;
-color:white;
-font-size:17px;
-cursor:pointer;
-margin-top:10px
+
+.hero h1 {
+  font-size: 29px;
 }
-.content{
-display:none;
-padding:15px;
-background:#f0f7f8;
-border-radius:12px;
-margin-top:12px
+
+.container {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 15px;
 }
-.content.show{display:block}
-.content h4{color:#176b87}
-.progress{
+
+.info, .lesson {
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 15px #0000000b;
+}
+
+.info h2, .lesson h3 {
+  color: #176b87;
+}
+
+.badge {
+  background: #e7f5f2;
+  color: #176b87;
+  padding: 8px 18px;
+  border-radius: 30px;
+}
+
+.lesson button {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #219f89;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-family: inherit;
+}
+
+.content {
+  display: none;
+  padding: 15px;
+  background: #f0f7f8;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.content.show {
+  display: block;
+}
+
+.content h4 {
+  color: #176b87;
+}
+
+.progress-wrap {
+  background: #e4eaf0;
+  height: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: #219f89;
+  transition: width .25s;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #667788;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>أكاديمية صناعة المحتوى</h2>
+</header>
+
+<section class="hero">
+<h1>🤖 الدورة الأولى: الذكاء الاصطناعي</h1>
+<p>تعلم أساسيات الذكاء الاصطناعي واستخدامه في صناعة المحتوى.</p>
+</section>
+
+<main class="container">
+
+<section class="info">
+<h2>مرحباً بك في الدورة 👋</h2>
+
+<span class="badge">للمبتدئين</span>
+
+<p>
+في هذه الدورة سنتعلم بطريقة مبسطة أساسيات الذكاء الاصطناعي وكيفية استخدامه في صناعة المحتوى.
+</p>
+
+<h3>ماذا ستتعلم؟</h3>
+
+<ul>
+<li>ما هو الذكاء الاصطناعي؟</li>
+<li>كيفية استخدام أدوات الذكاء الاصطناعي.</li>
+<li>كتابة الأوامر والطلبات الصحيحة.</li>
+<li>إنشاء محتوى احترافي.</li>
+</ul>
+
+<h3>تقدمك في الدورة</h3>
+
+<div class="progress-wrap">
+<div class="progress" id="progressBar"></div>
+</div>
+
+<p id="progressText">أكملت 0 من 4 دروس</p>
+</section>
+
+<section class="lesson">
+
+<h3>الدرس الأول: ما هو الذكاء الاصطناعي؟</h3>
+
+<p>تعرف على معنى الذكاء الاصطناعي وأمثلة من حياتنا اليومية.</p>
+
+<button onclick="toggleLesson(1)">عرض الدرس</button>
+
+<div class="content" id="lesson1">
+
+<h4>شرح مبسط</h4>
+
+<p>
+الذكاء الاصطناعي هو تقنية تساعد الحاسوب على تنفيذ مهام تحتاج عادة إلى قدرات بشرية مثل فهم اللغة وتحليل المعلومات واقتراح الأفكار.
+</p>
+
+<h4>أمثلة</h4>
+
+<ul>
+<li>المساعدات الذكية.</li>
+<li>ترجمة النصوص.</li>
+<li>اقتراح الأفكار.</li>
+</ul>
+
+<button onclick="completeLesson(1)">إنهاء الدرس ✓</button>
+
+</div>
+</section>
+
+<section class="lesson">
+
+<h3>الدرس الثاني: استخدام أدوات الذكاء الاصطناعي</h3>
+
+<p>تعرف على طريقة استخدام الأدوات الذكية.</p>
+
+<button onclick="toggleLesson(2)">عرض الدرس</button>
+
+<div class="content" id="lesson2">
+
+<h4>خطوات الاستخدام</h4>
+
+<ol>
+<li>افتح أداة الذكاء الاصطناعي.</li>
+<li>اكتب طلبك بوضوح.</li>
+<li>اقرأ الإجابة.</li>
+<li>راجع النتائج قبل استخدامها.</li>
+</ol>
+
+<p>
+مثال: اقترح خمس أفكار لفيديو قصير عن أهمية القراءة.
+</p>
+
+<button onclick="completeLesson(2)">إنهاء الدرس ✓</button>
+
+</div>
+</section>
+
+<section class="lesson">
+
+<h3>الدرس الثالث: كتابة الطلبات الاحترافية</h3>
+
+<p>تعلم كيف تحصل على نتائج أفضل.</p>
+
+<button onclick="toggleLesson(3)">عرض الدرس</button>
+
+<div class="content" id="lesson3">
+
+<h4>الطلب الجيد يحتوي على:</h4>
+
+<ul>
+<li>المهمة المطلوبة.</li>
+<li>الموضوع.</li>
+<li>الجمهور المستهدف.</li>
+<li>الأسلوب المطلوب.</li>
+</ul>
+
+<p>
+مثال: اكتب مقدمة قصيرة لفيديو توعوي عن تنظيم الوقت بلغة عربية سهلة.
+</p>
+
+<button onclick="completeLesson(3)">إنهاء الدرس ✓</button>
+
+</div>
+</section>
+
+<section class="lesson">
+
+<h3>الدرس الرابع: مراجعة المحتوى والتحقق</h3>
+
+<p>تعلم كيف تتأكد من صحة المعلومات.</p>
+
+<button onclick="toggleLesson(4)">عرض الدرس</button>
+
+<div class="content" id="lesson4">
+
+<h4>قواعد مهمة</h4>
+
+<ul>
+<li>تحقق من المعلومات قبل النشر.</li>
+<li>راجع الأسماء والأرقام والتواريخ.</li>
+<li>استخدم مصادر موثوقة.</li>
+<li>لا تعتمد على الذكاء الاصطناعي وحده في المسائل الدينية.</li>
+</ul>
+
+<p>
+المحتوى الجيد يجب أن يكون صحيحاً ونافعاً ومسؤولاً.
+</p>
+
+<button onclick="completeLesson(4)">إنهاء الدورة ✓</button>
+
+</div>
+</section>
+
+<section class="info">
+<h2>🎉 أحسنت!</h2>
+<p>لقد أكملت أساسيات الدورة الأولى. حان وقت التطبيق العملي!</p>
+</section>
+
+</main>
+
+<footer>
+أكاديمية صناعة المحتوى بالذكاء الاصطناعي
+</footer>
+
+<script>
+
+const completedLessons = new Set();
+
+function toggleLesson(number) {
+
+const panel = document.getElementById("lesson" + number);
+
+panel.classList.toggle("show");
+
+}
+
+function completeLesson(number) {
+
+completedLessons.add(number);
+
+updateProgress();
+
+const panel = document.getElementById("lesson" + number);
+
+const button = panel.querySelector("button");
+
+button.textContent = "تم إكمال الدرس ✓";
+
+button.disabled = true;
+
+}
+
+function updateProgress() {
+
+const count = completedLessons.size;
+
+document.getElementById("progressBar").style.width =
+(count / 4 * 100) + "%";
+
+document.getElementById("progressText").textContent =
+"أكملت " + count + " من 4 دروس";
+
+}
+
+</script>
+
+</body>
+</html>
