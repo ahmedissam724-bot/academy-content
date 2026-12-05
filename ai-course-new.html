@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="دورة تعليمية متكاملة في الذكاء الاصطناعي وصناعة المحتوى">
+<title>دورة الذكاء الاصطناعي | أكاديمية صناعة المحتوى</title>
+
+<style>
+:root{
+  --navy:#10243a;
+  --blue:#176bb7;
+  --light:#f3f7fa;
+  --white:#fff;
+  --green:#159b68;
+  --text:#243447;
+  --muted:#68798a;
+  --border:#e1e8ef;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.9;
+}
+header{
+  background:var(--navy);
+  color:white;
+  padding:25px 15px;
+  text-align:center;
+}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;color:#dce8f4}
+.container{max-width:950px;margin:25px auto;padding:0 14px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:18px;
+  box-shadow:0 3px 12px #10243a0b;
+}
+.progress-box{margin-bottom:20px}
+.progress-info{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:14px;
+  margin-bottom:8px;
+}
+.progress{
+  height:12px;
+  background:#e5edf4;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0;
+  background:var(--green);
+  transition:width .3s;
+}
+.lesson-list{display:grid;gap:10px}
+.lesson-button{
+  width:100%;
+  border:1px solid var(--border);
+  background:white;
+  padding:14px;
+  border-radius:10px;
+  text-align:right;
+  font-family:inherit;
+  font-size:15px;
+  cursor:pointer;
+  color:var(--text);
+}
+.lesson-button.active{
+  border-color:var(--blue);
+  background:#edf6ff;
+}
+.lesson-button.done{border-right:5px solid var(--green)}
+.lesson-content h2{color:var(--navy);margin-top:0}
+.lesson-content h3{color:var(--blue)}
+.lesson-content p{margin:10px 0}
+.example,.tip{
+  padding:14px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.example{background:#edf6ff;border-right:4px solid var(--blue)}
+.tip{background:#eaf8f1;border-right:4px solid var(--green)}
+.quiz{
+  background:#fafcff;
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:12px;
+  margin-top:20px;
+}
+.answer{
+  display:block;
+  width:100%;
+  text-align:right;
+  padding:12px;
+  margin:8px 0;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:white;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:14px;
+}
+.answer:hover{border-color:var(--blue)}
+.answer.correct{background:#e4f7ed;border-color:var(--green)}
+.answer.wrong{background:#fff0f0;border-color:#d9534f}
+.feedback{font-weight:bold;margin-top:10px}
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.btn{
+  border:0;
+  border-radius:9px;
+  padding:12px 18px;
+  font-family:inherit;
+  font-size:14px;
+  cursor:pointer;
+}
+.primary{background:var(--blue);color:white}
+.success{background:var(--green);color:white}
+.secondary{background:#e9eef3;color:var(--text)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+footer{text-align:center;color:var(--muted);padding:25px}
+.hidden{display:none}
+@media(max-width:600px){
+  header h1{font-size:21px}
+  .card{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>أكاديمية صناعة المحتوى</h1>
+  <p>دورة الذكاء الاصطناعي — من البداية إلى التطبيق</p>
+</header>
+
+<main class="container">
+
+<section class="card progress-box">
+  <div class="progress-info">
+    <strong>تقدمك في الدورة</strong>
+    <span id="progressText">0 من 8 دروس</span>
+  </div>
+  <div class="progress">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>📚 دروس الدورة</h2>
+  <div class="lesson-list" id="lessonList"></div>
+</section>
+
+<section class="card lesson-content" id="lessonContent">
+  <h2>مرحباً بك في دورة الذكاء الاصطناعي</h2>
+  <p>اختر الدرس الأول من القائمة للبدء في التعلم.</p>
+  <div class="tip">نصيحة: اقرأ الدرس جيداً، ثم أجب عن الاختبار للتأكد من فهمك.</div>
+</section>
+
+</main>
+
+<footer>
+  أكاديمية صناعة المحتوى © 2026
+</footer>
+
+<script>
+const lessons = [
+{
+ title:"الدرس الأول: ما هو الذكاء الاصطناعي؟",
+ sections:[
+ ["مفهوم الذكاء الاصطناعي",
+ "الذكاء الاصطناعي هو تقنية تمكّن الحاسوب من تنفيذ مهام تحتاج عادةً إلى قدرات بشرية، مثل فهم اللغة وتحليل المعلومات والتعرف على الصور والمساعدة في الكتابة."],
+ ["كيف نستفيد منه؟",
+ "يمكن استخدام الذكاء الاصطناعي في التعلم، وكتابة الأفكار، وتلخيص النصوص، والترجمة، وتصميم الصور، والمساعدة في إنتاج الفيديو."],
+ ["هل يعوّض الإنسان؟",
+ "الذكاء الاصطناعي أداة مساعدة، وليس بديلاً كاملاً عن الإنسان. الإنسان هو الذي يحدد الهدف ويراجع النتائج ويتحمل مسؤولية ما ينشره."]
+ ],
+ example:"مثال: يمكن أن تطلب من أداة ذكاء اصطناعي اقتراح عشرة أفكار لمقاطع تعليمية، ثم تختار الفكرة المناسبة وتراجعها بنفسك.",
+ tip:"لا تتعامل مع إجابات الذكاء الاصطناعي على أنها صحيحة دائماً؛ راجع المعلومات المهمة قبل استعمالها.",
+ question:"ما المقصود بالذكاء الاصطناعي؟",
+ answers:["تقنية تساعد الحاسوب على أداء مهام ذكية","نوع من أنواع الهواتف","برنامج خاص بالألعاب فقط"],
+ correct:0,
+ explanation:"ممتاز! الذكاء الاصطناعي يساعد الحاسوب على تنفيذ مهام مثل فهم اللغة وتحليل المعلومات."
+},
+{
+ title:"الدرس الثاني: أشهر أدوات الذكاء الاصطناعي",
+ sections:[
+ ["أدوات المحادثة والكتابة",
+ "تساعد أدوات المحادثة على الإجابة عن الأسئلة، وتوليد الأفكار، وكتابة المسودات، والتلخيص، وتنظيم المعلومات."],
+ ["أدوات الصور والتصميم",
+ "توجد أدوات تساعد على إنشاء صور من وصف مكتوب، وأدوات أخرى تساعد على تصميم الإعلانات والمنشورات."],
+ ["أدوات الصوت والفيديو",
+ "توجد أدوات لتحويل النص إلى صوت، وتحرير الصوت، والمساعدة في إعداد الفيديوهات."]
+ ],
+ example:"إذا أردت كتابة منشور، استخدم أداة للمحادثة والكتابة. وإذا أردت صورة توضيحية، استخدم أداة متخصصة في توليد الصور.",
+ tip:"اختر الأداة حسب المهمة، وتحقق من شروط الاستخدام والتكلفة والحقوق قبل نشر النتائج.",
+ question:"كيف تختار أداة الذكاء الاصطناعي؟",
+ answers:["حسب المهمة التي تريد إنجازها","حسب لون واجهتها فقط","باستخدام أي أداة دون معرفة وظيفتها"],
+ correct:0,
+ explanation:"صحيح! لكل أداة وظيفة، ولذلك يجب اختيار الأداة المناسبة للمهمة."
+},
+{
+ title:"الدرس الثالث: كتابة الطلبات الاحترافية",
+ sections:[
+ ["ما هو الطلب؟",
+ "الطلب هو التعليمات التي تكتبها للأداة حتى تفهم ما تريد منها. كلما كان الطلب واضحاً ومحدداً كانت النتيجة غالباً أفضل."],
+ ["مكونات الطلب الجيد",
+ "حدد الدور المطلوب، والمهمة، والجمهور المستهدف، والأسلوب، وطول الإجابة، وأي شروط ضرورية."],
+ ["تجنب الغموض",
+ "بدلاً من قول: اكتب لي منشوراً، قل: اكتب منشوراً قصيراً باللغة العربية الفصحى عن أهمية القراءة، موجهاً للشباب، بأسلوب مشجع."]
+ ],
+ example:"طلب عملي: تصرف ككاتب محتوى تعليمي، واقترح خمس أفكار لفيديوهات قصيرة عن تنظيم الوقت، بلغة بسيطة ومناسبة للمبتدئين.",
+ tip:"إذا لم تعجبك النتيجة، حسّن طلبك وأضف التفاصيل بدلاً من الاكتفاء بقول: أعد المحاولة.",
+ question:"ما الذي يجعل الطلب احترافياً؟",
+ answers:["أن يكون واضحاً ومحدداً","أن يكون غامضاً وقصيراً دائماً","أن يحتوي على كلمات غير مفهومة"],
+ correct:0,
+ explanation:"أحسنت! وضوح المهمة والجمهور والأسلوب يساعد الأداة على فهم المطلوب."
+},
+{
+ title:"الدرس الرابع: صناعة الأفكار والمحتوى",
+ sections:[
+ ["اختيار الفكرة",
+ "ابدأ بتحديد المجال الذي تريد تقديم محتوى فيه، ثم حدد الجمهور والمشكلة أو الحاجة التي تريد مساعدته على حلها."],
+ ["توليد الأفكار",
+ "يمكنك طلب اقتراح موضوعات، وعناوين، وأسئلة شائعة، وأفكار لسلاسل منشورات أو فيديوهات."],
+ ["تحويل الفكرة إلى محتوى",
+ "بعد اختيار الفكرة، ضع مخططاً يتضمن مقدمة، ومحتوى رئيسياً، وخاتمة أو دعوة مناسبة للتفاعل."]
+ ],
+ example:"اطلب اقتراح أفكار أسبوع كامل لقناة تعليمية للمبتدئين، ثم اختر الأفكار التي تناسب جمهورك.",
+ tip:"لا تنشر كل فكرة تقترحها الأداة؛ اختر ما يضيف قيمة حقيقية لجمهورك.",
+ question:"ما أول خطوة قبل صناعة المحتوى؟",
+ answers:["تحديد المجال والجمهور","اختيار لون الخط","نشر أي فكرة دون تخطيط"],
+ correct:0,
+ explanation:"صحيح! معرفة المجال والجمهور تساعدك على إنتاج محتوى مناسب."
+},
+{
+ title:"الدرس الخامس: كتابة النصوص والمنشورات",
+ sections:[
+ ["إعداد المسودة",
+ "استخدم الذكاء الاصطناعي للمساعدة في إعداد مسودة أولية لمنشور أو مقال أو نص فيديو."],
+ ["تحسين الأسلوب",
+ "اطلب تبسيط العبارات، أو ترتيب الفقرات، أو اقتراح عنوان واضح، مع تحديد النبرة التي تريدها."],
+ ["المراجعة البشرية",
+ "راجع صحة المعلومات واللغة والأسماء والتواريخ، واحذف التكرار والعبارات غير المناسبة."]
+ ],
+ example:"اطلب كتابة منشور من 100 كلمة عن أهمية التعلم المستمر، ثم راجع النص وعدّله حتى يعبر عن أسلوبك.",
+ tip:"لا تنشر نصاً آلياً دون قراءته ومراجعته، خصوصاً في المواضيع الدينية والطبية والقانونية.",
+ question:"ما الذي يجب فعله قبل نشر النص؟",
+ answers:["مراجعته والتحقق من معلوماته","نسخه ونشره مباشرة دائماً","تجاهل الأخطاء اللغوية"],
+ correct:0,
+ explanation:"ممتاز! المراجعة ضرورية لضمان جودة المحتوى وصحة معلوماته."
+},
+{
+ title:"الدرس السادس: توليد الصور والتصميم",
+ sections:[
+ ["وصف الصورة",
+ "تساعد أدوات توليد الصور على إنشاء صور انطلاقاً من وصف مكتوب يحدد الموضوع والأسلوب والخلفية والتفاصيل."],
+ ["كتابة وصف واضح",
+ "حدد العنصر الرئيسي، والمكان، والإضاءة، والألوان، ونوع الصورة، والأشياء التي لا تريد ظهورها."],
+ ["مراجعة النتيجة",
+ "افحص الصورة للتأكد من سلامة النصوص والتفاصيل وعدم وجود تشوهات أو عناصر غير مناسبة."]
+ ],
+ example:"وصف تجريبي: صورة تعليمية لكتاب مفتوح على مكتب خشبي، إضاءة صباحية هادئة، خلفية بسيطة، دون أي كلمات مكتوبة.",
+ tip:"راجع حقوق استخدام الصور، ولا تستخدم صور أشخاص أو شعارات بطريقة مضللة.",
+ question:"ما الذي يساعد على الحصول على صورة أقرب لما تريد؟",
+ answers:["كتابة وصف واضح ومفصل","كتابة كلمة واحدة دائماً","عدم تحديد موضوع الصورة"],
+ correct:0,
+ explanation:"صحيح! الوصف الواضح يساعد الأداة على فهم العناصر المطلوبة."
+},
+{
+ title:"الدرس السابع: إنتاج الفيديو والصوت",
+ sections:[
+ ["إعداد سيناريو الفيديو",
+ "ابدأ بفكرة واضحة، ثم اكتب مقدمة قصيرة ومحتوى منظماً وخاتمة مناسبة."],
+ ["الصوت والتعليق",
+ "يمكن استخدام أدوات تحويل النص إلى صوت، لكن يجب الاستماع إلى التسجيل ومراجعة النطق قبل النشر."],
+ ["مراجعة الفيديو",
+ "تحقق من توافق الصوت مع الصورة، وصحة النصوص، وجودة المشاهد، وحقوق المواد المستخدمة."]
+ ],
+ example:"أنشئ سيناريو لفيديو تعليمي مدته دقيقة واحدة: مقدمة قصيرة، ثلاث نصائح عملية، وخاتمة.",
+ tip:"في المحتوى القرآني والديني، لا تعتمد على النطق الآلي للآيات. راجع النص والتلاوة من مصدر موثوق.",
+ question:"ما الخطوة الضرورية قبل نشر الفيديو؟",
+ answers:["مراجعة الصوت والصورة والمعلومات","نشره دون مشاهدة","تجاهل أخطاء النطق"],
+ correct:0,
+ explanation:"أحسنت! مشاهدة الفيديو ومراجعته قبل النشر خطوة أساسية."
+},
+{
+ title:"الدرس الثامن: التحقق والأخلاقيات والمشروع النهائي",
+ sections:[
+ ["التحقق من المعلومات",
+ "قد تنتج أدوات الذكاء الاصطناعي معلومات غير دقيقة. قارن المعلومات المهمة بمصادر موثوقة، ولا تعتمد على إجابة واحدة."],
+ ["الاستخدام المسؤول",
+ "احترم الخصوصية وحقوق الملكية الفكرية، ولا تنشر معلومات مضللة أو محتوى ينتحل أعمال الآخرين."],
+ ["مشروعك النهائي",
+ "اختر موضوعاً، واكتب فكرة المحتوى، وأعد نصاً أو تصميماً أو سيناريو فيديو، ثم راجع النتيجة قبل نشرها."]
+ ],
+ example:"مشروع تطبيقي: أعد منشوراً تعليمياً عن موضوع تختاره، واستخدم الذكاء الاصطناعي للمساعدة، ثم تحقق من المعلومات وعدّل النص بنفسك.",
+ tip:"النجاح ليس في استخدام أكبر عدد من الأدوات، بل في إنتاج محتوى مفيد وصحيح ومسؤول.",
+ question:"ما التصرف الصحيح عند الحصول على معلومة مهمة من الذكاء الاصطناعي؟",
+ answers:["التحقق منها من مصادر موثوقة","نشرها فوراً دون مراجعة","اعتبارها صحيحة دائماً"],
+ correct:0,
+ explanation:"رائع! التحقق من المعلومات واحترام المسؤولية أساس الاستخدام الجيد للذكاء الاصطناعي."
+}
+];
+
+const STORAGE_KEY = "academy_ai_course_new_v1";
+let completed = [];
+let current = 0;
+let answered = {};
+
+try{
+ const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+ if(Array.isArray(saved.completed)) completed = saved.completed;
+ if(saved.answered && typeof saved.answered === "object") answered = saved.answered;
+}catch(e){
+ completed = [];
+ answered = {};
+}
+
+function saveProgress(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify({
+  completed:completed,
+  answered:answered
+ }));
+}
+
+function updateProgress(){
+ const count = completed.length;
+ document.getElementById("progressText").textContent =
+  count + " من " + lessons.length + " دروس";
+ document.getElementById("progressFill").style.width =
+  (count / lessons.length * 100) + "%";
+}
+
+function renderList(){
+ const list = document.getElementById("lessonList");
+ list.innerHTML = "";
+
+ lessons.forEach((lesson,index)=>{
+  const button = document.createElement("button");
+  button.className = "lesson-button";
+  if(index === current) button.classList.add("active");
+  if(completed.includes(index)) button.classList.add("done");
+
+  button.textContent =
+   (completed.includes(index) ? "✓ " : "") + lesson.title;
+
+  button.addEventListener("click",()=>{
+   current = index;
+   renderList();
+   renderLesson();
+  });
+
+  list.appendChild(button);
+ });
+ updateProgress();
+}
+
+function renderLesson(){
+ const lesson = lessons[current];
+ const area = document.getElementById("lessonContent");
+
+ let html = "<h2>" + lesson.title + "</h2>";
+
+ lesson.sections.forEach(section=>{
+  html += "<h3>" + section[0] + "</h3>";
+  html += "<p>" + section[1] + "</p>";
+ });
+
+ html += '<div class="example"><strong>تطبيق عملي:</strong><br>' +
+  lesson.example + "</div>";
+
+ html += '<div class="tip"><strong>نصيحة:</strong><br>' +
+  lesson.tip + "</div>";
+
+ html += '<div class="quiz"><h3>اختبر فهمك</h3>';
+ html += "<p><strong>" + lesson.question + "</strong></p>";
+
+ lesson.answers.forEach((answer,index)=>{
+  html += '<button class="answer" data-answer="' + index + '">' +
+   answer + "</button>";
+ });
+
+ html += '<div class="feedback" id="feedback"></div></div>';
+
+ html += '<div class="actions">';
+ html += '<button class="btn secondary" id="prevBtn">الدرس السابق</button>';
+ html += '<button class="btn success" id="completeBtn">إنهاء الدرس</button>';
+ html += '<button class="btn primary" id="nextBtn">الدرس التالي</button>';
+ html += "</div>";
+
+ area.innerHTML = html;
+
+ area.querySelectorAll(".answer").forEach(button=>{
+  button.addEventListener("click",()=>{
+   checkAnswer(Number(button.dataset.answer));
+  });
+ });
+
+ document.getElementById("prevBtn").disabled = current === 0;
+ document.getElementById("nextBtn").disabled = current === lessons.length - 1;
+
+ document.getElementById("prevBtn").addEventListener("click",()=>{
+  if(current > 0){
+   current--;
+   renderList();
+   renderLesson();
+  }
+ });
+
+ document.getElementById("nextBtn").addEventListener("click",()=>{
+  if(current < lessons.length - 1){
+   current++;
+   renderList();
+   renderLesson();
+  }
+ });
+
+ document.getElementById("completeBtn").addEventListener("click",()=>{
+  if(!completed.includes(current)){
+   completed.push(current);
+   saveProgress();
+   renderList();
+  }
+  document.getElementById("completeBtn").textContent = "تم إنجاز الدرس ✓";
+ });
+}
+
+function checkAnswer(selected){
+ const lesson = lessons[current];
+ const buttons = document.querySelectorAll(".answer");
+ const feedback = document.getElementById("feedback");
+
+ buttons.forEach(button=>{
+  button.disabled = true;
+ });
+
+ if(selected === lesson.correct){
+  buttons[selected].classList.add("correct");
+  feedback.textContent = "إجابة صحيحة! " + lesson.explanation;
+  feedback.style.color = "#159b68";
+  answered[current] = true;
+ }else{
+  buttons[selected].classList.add("wrong");
+  buttons[lesson.correct].classList.add("correct");
+  feedback.textContent = "ليست الإجابة الصحيحة. " + lesson.explanation;
+  feedback.style.color = "#c0392b";
+ }
+
+ saveProgress();
+}
+
+renderList();
+renderLesson();
+</script>
+
+</body>
+</html>
